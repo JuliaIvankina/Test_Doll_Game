@@ -8,7 +8,7 @@ public class EyeshadowStageController : MonoBehaviour
     [SerializeField] private DragObjectController dragObjectController;
     [SerializeField] private FaceZone faceZone;
     [SerializeField] private EyeshadowView eyeshadowView;
-    [SerializeField] private Image brushTipTint;
+    [SerializeField] private EyeshadowColorButton[] colorButtons;
 
     [Header("Points")]
     [SerializeField] private RectTransform defaultDragPoint;
@@ -17,17 +17,27 @@ public class EyeshadowStageController : MonoBehaviour
     [SerializeField] private RectTransform returnPoint;
 
     [Header("Visual")]
-    [SerializeField] private Sprite eyeshadowBrushSprite;
+    [SerializeField] private Sprite brushSprite;
+    [SerializeField] private Image brushTipTint;
 
     [Header("Timing")]
-    [SerializeField] private float applyDelay = 0.25f;
+    [SerializeField] private float applyDelay = 0.5f;
 
+    private StageState _currentState = StageState.Idle;
     private Color _selectedColor = Color.white;
     private bool _hasSelectedColor;
-    private StageState _currentState = StageState.Idle;
 
     private void Awake()
     {
+        if (colorButtons != null)
+        {
+            foreach (var button in colorButtons)
+            {
+                if (button != null)
+                    button.Clicked += SelectColor;
+            }
+        }
+
         if (dragObjectController != null)
         {
             dragObjectController.SubscribeToDragEnd(OnDragEnded);
@@ -38,31 +48,61 @@ public class EyeshadowStageController : MonoBehaviour
     private void Start()
     {
         if (eyeshadowView != null)
-        {
             eyeshadowView.Hide();
+
+        if (dragObjectController != null)
+        {
+            dragObjectController.SetVisible(false);
+            dragObjectController.EnableDrag(false);
         }
 
+        if (dragObjectController != null && defaultDragPoint != null)
+            dragObjectController.DragRectTransform.position = defaultDragPoint.position;
+
         if (brushTipTint != null)
-        {
-            brushTipTint.gameObject.SetActive(false);
-        }
+            brushTipTint.enabled = false;
     }
 
     private void OnDestroy()
     {
-        if (dragObjectController != null)
+        if (colorButtons != null)
         {
-            dragObjectController.UnsubscribeFromDragEnd(OnDragEnded);
+            foreach (var button in colorButtons)
+            {
+                if (button != null)
+                    button.Clicked -= SelectColor;
+            }
         }
+
+        if (dragObjectController != null)
+            dragObjectController.UnsubscribeFromDragEnd(OnDragEnded);
     }
 
     public void SelectColor(Color color)
     {
-        if (_currentState != StageState.Idle && _currentState != StageState.Completed)
+        if (_currentState != StageState.Idle)
             return;
 
         _selectedColor = color;
         _hasSelectedColor = true;
+
+        if (dragObjectController != null)
+        {
+            dragObjectController.SetVisible(true);
+            dragObjectController.SetSprite(brushSprite);
+
+            if (defaultDragPoint != null)
+                dragObjectController.DragRectTransform.position = defaultDragPoint.position;
+        }
+
+        if (brushTipTint != null)
+        {
+            brushTipTint.enabled = true;
+
+            Color tint = color;
+            tint.a = 1f;
+            brushTipTint.color = tint;
+        }
 
         StartCoroutine(EyeshadowFlowRoutine());
     }
@@ -70,24 +110,19 @@ public class EyeshadowStageController : MonoBehaviour
     private IEnumerator EyeshadowFlowRoutine()
     {
         _currentState = StageState.TakingItem;
+
+        if (dragObjectController == null)
+            yield break;
+
         dragObjectController.EnableDrag(false);
 
-        if (dragObjectController != null)
-        {
-            dragObjectController.SetVisible(true);
-            dragObjectController.SetSprite(eyeshadowBrushSprite);
-        }
-
-        yield return dragObjectController.MoveToPoint(paletteTouchPoint);
-
-        if (brushTipTint != null)
-        {
-            brushTipTint.gameObject.SetActive(true);
-            brushTipTint.color = _selectedColor;
-        }
+        if (paletteTouchPoint != null)
+            yield return dragObjectController.MoveToPoint(paletteTouchPoint);
 
         _currentState = StageState.MovingToFaceStart;
-        yield return dragObjectController.MoveToPoint(eyeshadowStartPoint);
+
+        if (eyeshadowStartPoint != null)
+            yield return dragObjectController.MoveToPoint(eyeshadowStartPoint);
 
         _currentState = StageState.Dragging;
         dragObjectController.EnableDrag(true);
@@ -99,23 +134,21 @@ public class EyeshadowStageController : MonoBehaviour
             return;
 
         if (faceZone != null && faceZone.IsPointerInside)
-        {
             StartCoroutine(ApplyEyeshadowRoutine());
-        }
         else
-        {
-            StartCoroutine(ReturnToEyeshadowStartRoutine());
-        }
+            StartCoroutine(ReturnToFaceStartRoutine());
     }
 
     private IEnumerator ApplyEyeshadowRoutine()
     {
         _currentState = StageState.Applying;
-        dragObjectController.EnableDrag(false);
+
+        if (dragObjectController != null)
+            dragObjectController.EnableDrag(false);
 
         yield return new WaitForSeconds(applyDelay);
 
-        if (eyeshadowView != null && _hasSelectedColor)
+        if (_hasSelectedColor && eyeshadowView != null)
         {
             eyeshadowView.SetColor(_selectedColor);
             eyeshadowView.Show();
@@ -123,17 +156,34 @@ public class EyeshadowStageController : MonoBehaviour
 
         _currentState = StageState.ReturningItem;
 
-        yield return dragObjectController.MoveToPoint(returnPoint);
-        yield return dragObjectController.MoveToPoint(defaultDragPoint);
+        if (dragObjectController != null)
+        {
+            if (returnPoint != null)
+                yield return dragObjectController.MoveToPoint(returnPoint);
 
-        _currentState = StageState.Completed;
+            if (defaultDragPoint != null)
+                yield return dragObjectController.MoveToPoint(defaultDragPoint);
+
+            dragObjectController.SetVisible(false);
+        }
+
+        if (brushTipTint != null)
+            brushTipTint.enabled = false;
+
+        _currentState = StageState.Idle;
     }
 
-    private IEnumerator ReturnToEyeshadowStartRoutine()
+    private IEnumerator ReturnToFaceStartRoutine()
     {
+        if (dragObjectController == null)
+            yield break;
+
         dragObjectController.EnableDrag(false);
-        yield return dragObjectController.MoveToPoint(eyeshadowStartPoint);
+
+        if (eyeshadowStartPoint != null)
+            yield return dragObjectController.MoveToPoint(eyeshadowStartPoint);
+
         _currentState = StageState.Dragging;
         dragObjectController.EnableDrag(true);
     }
-}
+}      

@@ -2,36 +2,34 @@ using UnityEngine;
 
 public class EyeshadowPaletteBinder : MonoBehaviour
 {
-    [SerializeField] private EyeshadowStageController eyeshadowStageController;
-    [SerializeField] private EyeshadowColorButton[] colorButtons;
+    [SerializeField] private EyeshadowColorButton[] buttons;
+    [SerializeField] private EyeshadowStageController stageController;
 
     private void Awake()
     {
-        foreach (var button in colorButtons)
+        if (buttons == null || stageController == null)
+            return;
+
+        foreach (var button in buttons)
         {
-            if (button != null)
-            {
-                button.Clicked += OnColorClicked;
-            }
+            if (button == null)
+                continue;
+
+            button.Clicked += stageController.SelectColor;
         }
     }
 
     private void OnDestroy()
     {
-        foreach (var button in colorButtons)
-        {
-            if (button != null)
-            {
-                button.Clicked -= OnColorClicked;
-            }
-        }
-    }
+        if (buttons == null || stageController == null)
+            return;
 
-    private void OnColorClicked(Color color)
-    {
-        if (eyeshadowStageController != null)
+        foreach (var button in buttons)
         {
-            eyeshadowStageController.SelectColor(color);
+            if (button == null)
+                continue;
+
+            button.Clicked -= stageController.SelectColor;
         }
     }
 }

@@ -26,9 +26,7 @@ public class CreamStageController : MonoBehaviour
     private void Awake()
     {
         if (creamItem != null)
-        {
             creamItem.Clicked += OnCreamClicked;
-        }
 
         if (dragObjectController != null)
         {
@@ -40,34 +38,25 @@ public class CreamStageController : MonoBehaviour
     private void Start()
     {
         if (acneFaceView != null)
-        {
             acneFaceView.ShowAcne();
-        }
 
         if (dragObjectController != null)
         {
-            dragObjectController.SetVisible(true);
-            dragObjectController.SetSprite(creamSprite);
+            dragObjectController.SetVisible(false);
             dragObjectController.EnableDrag(false);
         }
 
         if (dragObjectController != null && defaultDragPoint != null)
-        {
             dragObjectController.DragRectTransform.position = defaultDragPoint.position;
-        }
     }
 
     private void OnDestroy()
     {
         if (creamItem != null)
-        {
             creamItem.Clicked -= OnCreamClicked;
-        }
 
         if (dragObjectController != null)
-        {
             dragObjectController.UnsubscribeFromDragEnd(OnDragEnded);
-        }
     }
 
     private void OnCreamClicked()
@@ -75,18 +64,34 @@ public class CreamStageController : MonoBehaviour
         if (_currentState != StageState.Idle)
             return;
 
+        if (dragObjectController != null)
+        {
+            dragObjectController.SetVisible(true);
+            dragObjectController.SetSprite(creamSprite);
+
+            if (defaultDragPoint != null)
+                dragObjectController.DragRectTransform.position = defaultDragPoint.position;
+        }
+
         StartCoroutine(CreamFlowRoutine());
     }
 
     private IEnumerator CreamFlowRoutine()
     {
         _currentState = StageState.TakingItem;
+
+        if (dragObjectController == null)
+            yield break;
+
         dragObjectController.EnableDrag(false);
 
-        yield return dragObjectController.MoveToPoint(takeCreamPoint);
+        if (takeCreamPoint != null)
+            yield return dragObjectController.MoveToPoint(takeCreamPoint);
 
         _currentState = StageState.MovingToFaceStart;
-        yield return dragObjectController.MoveToPoint(faceStartPoint);
+
+        if (faceStartPoint != null)
+            yield return dragObjectController.MoveToPoint(faceStartPoint);
 
         _currentState = StageState.Dragging;
         dragObjectController.EnableDrag(true);
@@ -98,40 +103,48 @@ public class CreamStageController : MonoBehaviour
             return;
 
         if (faceZone != null && faceZone.IsPointerInside)
-        {
             StartCoroutine(ApplyCreamRoutine());
-        }
         else
-        {
             StartCoroutine(ReturnToFaceStartRoutine());
-        }
     }
 
     private IEnumerator ApplyCreamRoutine()
     {
         _currentState = StageState.Applying;
-        dragObjectController.EnableDrag(false);
+
+        if (dragObjectController != null)
+            dragObjectController.EnableDrag(false);
 
         yield return new WaitForSeconds(applyDelay);
 
         if (acneFaceView != null)
-        {
             acneFaceView.HideAcne();
-        }
 
         _currentState = StageState.ReturningItem;
 
-        yield return dragObjectController.MoveToPoint(creamReturnPoint);
-        yield return dragObjectController.MoveToPoint(defaultDragPoint);
+        if (dragObjectController != null)
+        {
+            if (creamReturnPoint != null)
+                yield return dragObjectController.MoveToPoint(creamReturnPoint);
 
-        _currentState = StageState.Completed;
+            if (defaultDragPoint != null)
+                yield return dragObjectController.MoveToPoint(defaultDragPoint);
+
+            dragObjectController.SetVisible(false);
+        }
+
+        _currentState = StageState.Idle;
     }
 
     private IEnumerator ReturnToFaceStartRoutine()
     {
+        if (dragObjectController == null)
+            yield break;
+
         dragObjectController.EnableDrag(false);
 
-        yield return dragObjectController.MoveToPoint(faceStartPoint);
+        if (faceStartPoint != null)
+            yield return dragObjectController.MoveToPoint(faceStartPoint);
 
         _currentState = StageState.Dragging;
         dragObjectController.EnableDrag(true);
