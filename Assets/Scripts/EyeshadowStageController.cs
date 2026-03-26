@@ -21,18 +21,23 @@ public class EyeshadowStageController : MonoBehaviour
     [SerializeField] private Image brushTipTint;
 
     [Header("Timing")]
-    [SerializeField] private float paletteTouchDelay = 0.15f;
+    [SerializeField] private float paletteTouchDelay = 0.3f;
     [SerializeField] private float applyDelay = 0.2f;
 
     private StageState _currentState = StageState.Idle;
-    private Color _selectedColor;
+    private Color _selectedColor = Color.white;
     private bool _hasColor;
 
     private void Awake()
     {
-        foreach (var btn in colorButtons)
-            if (btn != null)
-                btn.Clicked += SelectColor;
+        if (colorButtons != null)
+        {
+            foreach (var btn in colorButtons)
+            {
+                if (btn != null)
+                    btn.Clicked += SelectColor;
+            }
+        }
 
         if (dragObjectController != null)
         {
@@ -61,22 +66,44 @@ public class EyeshadowStageController : MonoBehaviour
 
     private void OnDestroy()
     {
-        foreach (var btn in colorButtons)
-            if (btn != null)
-                btn.Clicked -= SelectColor;
+        if (colorButtons != null)
+        {
+            foreach (var btn in colorButtons)
+            {
+                if (btn != null)
+                    btn.Clicked -= SelectColor;
+            }
+        }
 
         if (dragObjectController != null)
             dragObjectController.UnsubscribeFromDragEnd(OnDragEnded);
     }
 
-    // ===== 1. КЛИК ПО ЦВЕТУ =====
     public void SelectColor(Color color)
     {
-        if (_currentState != StageState.Idle)
+        Debug.Log($"[EyeshadowStageController] SelectColor: {color}", this);
+
+        if (_currentState == StageState.Applying || _currentState == StageState.ReturningItem)
             return;
 
         _selectedColor = color;
         _hasColor = true;
+
+        if (brushTipTint != null)
+        {
+            brushTipTint.enabled = true;
+
+            Color tint = _selectedColor;
+            tint.a = 1f;
+            brushTipTint.color = tint;
+        }
+
+        // Если кисть уже в руках, просто меняем цвет кончика
+        if (_currentState == StageState.Dragging)
+            return;
+
+        if (dragObjectController == null)
+            return;
 
         dragObjectController.SetVisible(true);
         dragObjectController.SetSprite(brushSprite);
@@ -87,41 +114,25 @@ public class EyeshadowStageController : MonoBehaviour
         StartCoroutine(EyeshadowFlowRoutine());
     }
 
-    // ===== 2. ПОСЛЕДОВАТЕЛЬНОСТЬ ДО DRAG =====
     private IEnumerator EyeshadowFlowRoutine()
     {
         _currentState = StageState.TakingItem;
-
         dragObjectController.EnableDrag(false);
 
-        // 👉 движение к палетке
         if (paletteTouchPoint != null)
             yield return dragObjectController.MoveToPoint(paletteTouchPoint);
 
-        // 👉 окраска кисти
-        if (brushTipTint != null)
-        {
-            brushTipTint.enabled = true;
-
-            Color tint = _selectedColor;
-            tint.a = 1f;
-            brushTipTint.color = tint;
-        }
-
         yield return new WaitForSeconds(paletteTouchDelay);
 
-        // 👉 переход к лицу (стартовая позиция)
         _currentState = StageState.MovingToFaceStart;
 
         if (eyeshadowStartPoint != null)
             yield return dragObjectController.MoveToPoint(eyeshadowStartPoint);
 
-        // 👉 игрок управляет
         _currentState = StageState.Dragging;
         dragObjectController.EnableDrag(true);
     }
 
-    // ===== 3. ОТПУСКАНИЕ =====
     private void OnDragEnded()
     {
         if (_currentState != StageState.Dragging)
@@ -133,18 +144,13 @@ public class EyeshadowStageController : MonoBehaviour
             StartCoroutine(ReturnToStartRoutine());
     }
 
-    // ===== 4. АНИМАЦИЯ НАНЕСЕНИЯ =====
     private IEnumerator ApplyRoutine()
     {
         _currentState = StageState.Applying;
-
         dragObjectController.EnableDrag(false);
 
         RectTransform brush = dragObjectController.DragRectTransform;
-
         Vector3 start = brush.position;
-
-        // 👉 простая анимация "мазка"
         Vector3 left = start + new Vector3(-20f, 15f, 0f);
         Vector3 right = start + new Vector3(20f, 10f, 0f);
 
@@ -154,7 +160,7 @@ public class EyeshadowStageController : MonoBehaviour
 
         yield return new WaitForSeconds(applyDelay);
 
-        // 👉 применяем тени
+        // Глаза красятся только здесь — после нанесения кистью
         if (_hasColor && eyeshadowView != null)
         {
             eyeshadowView.SetColor(_selectedColor);
@@ -163,7 +169,6 @@ public class EyeshadowStageController : MonoBehaviour
 
         _currentState = StageState.ReturningItem;
 
-        // 👉 возврат
         if (returnPoint != null)
             yield return dragObjectController.MoveToPoint(returnPoint);
 
@@ -178,7 +183,6 @@ public class EyeshadowStageController : MonoBehaviour
         _currentState = StageState.Idle;
     }
 
-    // ===== 5. ЕСЛИ ПРОМАХ =====
     private IEnumerator ReturnToStartRoutine()
     {
         dragObjectController.EnableDrag(false);
@@ -190,7 +194,6 @@ public class EyeshadowStageController : MonoBehaviour
         dragObjectController.EnableDrag(true);
     }
 
-    // ===== ВСПОМОГАТЕЛЬНОЕ =====
     private IEnumerator LerpMove(RectTransform target, Vector3 from, Vector3 to, float duration)
     {
         float t = 0f;
@@ -198,11 +201,10 @@ public class EyeshadowStageController : MonoBehaviour
         while (t < duration)
         {
             t += Time.deltaTime;
-            float k = t / duration;
-            target.position = Vector3.Lerp(from, to, k);
+            target.position = Vector3.Lerp(from, to, t / duration);
             yield return null;
         }
 
         target.position = to;
     }
-}     
+}
