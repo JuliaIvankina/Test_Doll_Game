@@ -10,18 +10,26 @@ public class EyeshadowView : MonoBehaviour
     {
         if (eyeshadowImage == null)
         {
-            Debug.LogError("[EyeshadowView] Eyeshadow Image is not assigned.", this);
+            Debug.LogError("[EyeshadowView] eyeshadowImage is null", this);
             return;
         }
 
         color.a = appliedAlpha;
         eyeshadowImage.color = color;
+
+        Debug.Log($"[EyeshadowView] SetColor: {color}", this);
     }
 
     public void Show()
     {
-        if (eyeshadowImage != null)
-            eyeshadowImage.enabled = true;
+        if (eyeshadowImage == null)
+        {
+            Debug.LogError("[EyeshadowView] eyeshadowImage is null", this);
+            return;
+        }
+
+        eyeshadowImage.enabled = true;
+        Debug.Log("[EyeshadowView] Show()", this);
     }
 
     public void Hide()

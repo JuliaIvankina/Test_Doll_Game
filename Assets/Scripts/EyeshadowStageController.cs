@@ -10,6 +10,9 @@ public class EyeshadowStageController : MonoBehaviour
     [SerializeField] private EyeshadowView eyeshadowView;
     [SerializeField] private EyeshadowColorButton[] colorButtons;
 
+    [Header("Preview")]
+    [SerializeField] private Image toolPreviewEyeshadow;
+
     [Header("Points")]
     [SerializeField] private RectTransform defaultDragPoint;
     [SerializeField] private RectTransform paletteTouchPoint;
@@ -89,6 +92,13 @@ public class EyeshadowStageController : MonoBehaviour
         _selectedColor = color;
         _hasColor = true;
 
+        if (toolPreviewEyeshadow != null)
+        {
+            Color previewColor = _selectedColor;
+            previewColor.a = 1f;
+            toolPreviewEyeshadow.color = previewColor;
+        }
+
         if (brushTipTint != null)
         {
             brushTipTint.enabled = true;
@@ -98,7 +108,7 @@ public class EyeshadowStageController : MonoBehaviour
             brushTipTint.color = tint;
         }
 
-        // Если кисть уже в руках, просто меняем цвет кончика
+        // Если кисть уже в руках — только меняем цвет кончика и превью
         if (_currentState == StageState.Dragging)
             return;
 
@@ -160,11 +170,15 @@ public class EyeshadowStageController : MonoBehaviour
 
         yield return new WaitForSeconds(applyDelay);
 
-        // Глаза красятся только здесь — после нанесения кистью
         if (_hasColor && eyeshadowView != null)
         {
+            Debug.Log($"[EyeshadowStageController] Applying eyeshadow color: {_selectedColor}", this);
             eyeshadowView.SetColor(_selectedColor);
             eyeshadowView.Show();
+        }
+        else
+        {
+            Debug.LogError("[EyeshadowStageController] eyeshadowView is null or _hasColor is false", this);
         }
 
         _currentState = StageState.ReturningItem;
