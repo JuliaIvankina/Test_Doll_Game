@@ -84,8 +84,6 @@ public class EyeshadowStageController : MonoBehaviour
 
     public void SelectColor(Color color)
     {
-        Debug.Log($"[EyeshadowStageController] SelectColor: {color}", this);
-
         if (_currentState == StageState.Applying || _currentState == StageState.ReturningItem)
             return;
 
@@ -108,7 +106,6 @@ public class EyeshadowStageController : MonoBehaviour
             brushTipTint.color = tint;
         }
 
-        // Если кисть уже в руках — только меняем цвет кончика и превью
         if (_currentState == StageState.Dragging)
             return;
 
@@ -127,6 +124,10 @@ public class EyeshadowStageController : MonoBehaviour
     private IEnumerator EyeshadowFlowRoutine()
     {
         _currentState = StageState.TakingItem;
+
+        if (dragObjectController == null)
+            yield break;
+
         dragObjectController.EnableDrag(false);
 
         if (paletteTouchPoint != null)
@@ -148,10 +149,23 @@ public class EyeshadowStageController : MonoBehaviour
         if (_currentState != StageState.Dragging)
             return;
 
-        if (faceZone != null && faceZone.IsPointerInside)
+        if (IsDroppedOnFace())
             StartCoroutine(ApplyRoutine());
         else
             StartCoroutine(ReturnToStartRoutine());
+    }
+
+    private bool IsDroppedOnFace()
+    {
+        if (faceZone == null || dragObjectController == null || dragObjectController.DragRectTransform == null)
+            return false;
+
+        RectTransform faceRect = faceZone.GetComponent<RectTransform>();
+        if (faceRect == null)
+            return false;
+
+        Vector2 screenPoint = RectTransformUtility.WorldToScreenPoint(null, dragObjectController.DragRectTransform.position);
+        return RectTransformUtility.RectangleContainsScreenPoint(faceRect, screenPoint, null);
     }
 
     private IEnumerator ApplyRoutine()
@@ -172,13 +186,8 @@ public class EyeshadowStageController : MonoBehaviour
 
         if (_hasColor && eyeshadowView != null)
         {
-            Debug.Log($"[EyeshadowStageController] Applying eyeshadow color: {_selectedColor}", this);
             eyeshadowView.SetColor(_selectedColor);
             eyeshadowView.Show();
-        }
-        else
-        {
-            Debug.LogError("[EyeshadowStageController] eyeshadowView is null or _hasColor is false", this);
         }
 
         _currentState = StageState.ReturningItem;

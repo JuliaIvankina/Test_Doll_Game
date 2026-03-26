@@ -44,10 +44,10 @@ public class CreamStageController : MonoBehaviour
         {
             dragObjectController.SetVisible(false);
             dragObjectController.EnableDrag(false);
-        }
 
-        if (dragObjectController != null && defaultDragPoint != null)
-            dragObjectController.DragRectTransform.position = defaultDragPoint.position;
+            if (defaultDragPoint != null)
+                dragObjectController.DragRectTransform.position = defaultDragPoint.position;
+        }
     }
 
     private void OnDestroy()
@@ -102,10 +102,23 @@ public class CreamStageController : MonoBehaviour
         if (_currentState != StageState.Dragging)
             return;
 
-        if (faceZone != null && faceZone.IsPointerInside)
+        if (IsDroppedOnFace())
             StartCoroutine(ApplyCreamRoutine());
         else
             StartCoroutine(ReturnToFaceStartRoutine());
+    }
+
+    private bool IsDroppedOnFace()
+    {
+        if (faceZone == null || dragObjectController == null || dragObjectController.DragRectTransform == null)
+            return false;
+
+        RectTransform faceRect = faceZone.GetComponent<RectTransform>();
+        if (faceRect == null)
+            return false;
+
+        Vector2 screenPoint = RectTransformUtility.WorldToScreenPoint(null, dragObjectController.DragRectTransform.position);
+        return RectTransformUtility.RectangleContainsScreenPoint(faceRect, screenPoint, null);
     }
 
     private IEnumerator ApplyCreamRoutine()
