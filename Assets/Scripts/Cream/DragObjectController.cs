@@ -9,6 +9,8 @@ public class DragObjectController : MonoBehaviour
     [SerializeField] private DragObjectHandler dragHandler;
     [SerializeField] private Image dragImage;
     [SerializeField] private float moveDuration = 0.35f;
+    [SerializeField] private Image ToolPreview_Lipstick;
+    
 
     public RectTransform DragRectTransform => dragRectTransform;
 
@@ -16,7 +18,7 @@ public class DragObjectController : MonoBehaviour
     {
         if (dragImage != null)
         {
-            dragImage.sprite = sprite;
+            dragImage.sprite = ToolPreview_Lipstick.sprite;
         }
     }
 

@@ -908,6 +908,7 @@ MonoBehaviour:
   dragHandler: {fileID: 166101564}
   dragImage: {fileID: 166101561}
   moveDuration: 0.35
+  ToolPreview_Lipstick: {fileID: 0}
 --- !u!114 &166101564
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6792,7 +6793,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: -22.309113, y: 588.71606}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 60, y: 140}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1265364746
 MonoBehaviour:
@@ -6862,6 +6863,7 @@ MonoBehaviour:
   dragHandler: {fileID: 1265364746}
   dragImage: {fileID: 1265364747}
   moveDuration: 0.35
+  ToolPreview_Lipstick: {fileID: 1008798953}
 --- !u!1 &1278195929
 GameObject:
   m_ObjectHideFlags: 0
@@ -10442,6 +10444,7 @@ MonoBehaviour:
   dragHandler: {fileID: 1996249242}
   dragImage: {fileID: 1996249244}
   moveDuration: 0.35
+  ToolPreview_Lipstick: {fileID: 0}
 --- !u!114 &1996249244
 MonoBehaviour:
   m_ObjectHideFlags: 0
