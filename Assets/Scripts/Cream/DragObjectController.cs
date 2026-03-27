@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 public class DragObjectController : MonoBehaviour
@@ -9,8 +10,10 @@ public class DragObjectController : MonoBehaviour
     [SerializeField] private DragObjectHandler dragHandler;
     [SerializeField] private Image dragImage;
     [SerializeField] private float moveDuration = 0.35f;
-    [SerializeField] private Image ToolPreview_Lipstick;
-    
+
+    [FormerlySerializedAs("ToolPreview_Lipstick")] [SerializeField]
+    private Image ToolPreview;
+
 
     public RectTransform DragRectTransform => dragRectTransform;
 
@@ -18,7 +21,8 @@ public class DragObjectController : MonoBehaviour
     {
         if (dragImage != null)
         {
-            dragImage.sprite = ToolPreview_Lipstick.sprite;
+            if (ToolPreview != null)
+                dragImage.sprite = ToolPreview.sprite;
         }
     }
 
