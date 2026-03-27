@@ -4,26 +4,24 @@ using UnityEngine.UI;
 
 public class LipstickStageController : MonoBehaviour
 {
-    [Header("References")]
-    [SerializeField] private Button toolPreviewLipstick;
+    [Header("References")] [SerializeField]
+    private Button toolPreviewLipstick;
+
     [SerializeField] private DragObjectController dragObjectController;
     [SerializeField] private FaceZone faceZone;
     [SerializeField] private Image lipsImage;
     [SerializeField] private LipstickColorButton[] colorButtons;
 
-    [Header("Points")]
-    [SerializeField] private RectTransform defaultDragPoint;
+    [Header("Points")] [SerializeField] private RectTransform defaultDragPoint;
     [SerializeField] private RectTransform takeLipstickPoint;
     [SerializeField] private RectTransform lipsStartPoint;
     [SerializeField] private RectTransform lipstickReturnPoint;
 
-    [Header("Visual")]
-    [SerializeField] private Sprite lipstickSprite;
+    [Header("Visual")] [SerializeField] private Sprite lipstickSprite;
     [SerializeField] private Image toolPreviewLipstickImage;
     [SerializeField] private float appliedAlpha = 0.9f;
 
-    [Header("Timing")]
-    [SerializeField] private float applyDelay = 0.2f;
+    [Header("Timing")] [SerializeField] private float applyDelay = 0.2f;
 
     private StageState _currentState = StageState.Idle;
     private Color _selectedColor = new Color(0.9f, 0.25f, 0.45f, 1f);
@@ -88,12 +86,10 @@ public class LipstickStageController : MonoBehaviour
         _selectedColor = color;
         _hasSelectedColor = true;
 
-        if (toolPreviewLipstickImage != null)
-        {
-            Color previewColor = color;
-            previewColor.a = 1f;
-            toolPreviewLipstickImage.color = previewColor;
-        }
+    
+        Color previewColor = color;
+        previewColor.a = 1f;
+        toolPreviewLipstickImage.color = previewColor;
     }
 
     private void OnLipstickClicked()
@@ -151,7 +147,8 @@ public class LipstickStageController : MonoBehaviour
         if (faceRect == null)
             return false;
 
-        Vector2 screenPoint = RectTransformUtility.WorldToScreenPoint(null, dragObjectController.DragRectTransform.position);
+        Vector2 screenPoint =
+            RectTransformUtility.WorldToScreenPoint(null, dragObjectController.DragRectTransform.position);
         return RectTransformUtility.RectangleContainsScreenPoint(faceRect, screenPoint, null);
     }
 

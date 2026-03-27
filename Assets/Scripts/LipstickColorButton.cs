@@ -6,6 +6,9 @@ public class LipstickColorButton : MonoBehaviour
 {
     [SerializeField] private Button button;
     [SerializeField] private Color selectedColor = Color.white;
+    [SerializeField] private Image baseLipstick;
+
+    private Sprite currentSprite;
 
     public event Action<Color> Clicked;
 
@@ -17,6 +20,7 @@ public class LipstickColorButton : MonoBehaviour
 
     private void Awake()
     {
+        currentSprite = GetComponent<Image>().sprite;
         if (button == null)
             button = GetComponent<Button>();
 
@@ -34,5 +38,6 @@ public class LipstickColorButton : MonoBehaviour
     {
         Debug.Log($"[LipstickColorButton] Clicked color: {selectedColor}", this);
         Clicked?.Invoke(selectedColor);
+        baseLipstick.sprite = currentSprite;
     }
 }
