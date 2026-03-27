@@ -9,6 +9,7 @@ public class LipstickStageController : MonoBehaviour
     [SerializeField] private DragObjectController dragObjectController;
     [SerializeField] private FaceZone faceZone;
     [SerializeField] private Image lipsImage;
+    [SerializeField] private LipstickColorButton[] colorButtons;
 
     [Header("Points")]
     [SerializeField] private RectTransform defaultDragPoint;
@@ -18,18 +19,29 @@ public class LipstickStageController : MonoBehaviour
 
     [Header("Visual")]
     [SerializeField] private Sprite lipstickSprite;
-    [SerializeField] private Color lipstickColor = new Color(0.9f, 0.25f, 0.45f, 1f);
+    [SerializeField] private Image toolPreviewLipstickImage;
     [SerializeField] private float appliedAlpha = 0.9f;
 
     [Header("Timing")]
     [SerializeField] private float applyDelay = 0.2f;
 
     private StageState _currentState = StageState.Idle;
+    private Color _selectedColor = new Color(0.9f, 0.25f, 0.45f, 1f);
+    private bool _hasSelectedColor;
 
     private void Awake()
     {
         if (toolPreviewLipstick != null)
             toolPreviewLipstick.onClick.AddListener(OnLipstickClicked);
+
+        if (colorButtons != null)
+        {
+            foreach (var button in colorButtons)
+            {
+                if (button != null)
+                    button.Clicked += OnColorSelected;
+            }
+        }
 
         if (dragObjectController != null)
         {
@@ -58,8 +70,30 @@ public class LipstickStageController : MonoBehaviour
         if (toolPreviewLipstick != null)
             toolPreviewLipstick.onClick.RemoveListener(OnLipstickClicked);
 
+        if (colorButtons != null)
+        {
+            foreach (var button in colorButtons)
+            {
+                if (button != null)
+                    button.Clicked -= OnColorSelected;
+            }
+        }
+
         if (dragObjectController != null)
             dragObjectController.UnsubscribeFromDragEnd(OnDragEnded);
+    }
+
+    private void OnColorSelected(Color color)
+    {
+        _selectedColor = color;
+        _hasSelectedColor = true;
+
+        if (toolPreviewLipstickImage != null)
+        {
+            Color previewColor = color;
+            previewColor.a = 1f;
+            toolPreviewLipstickImage.color = previewColor;
+        }
     }
 
     private void OnLipstickClicked()
@@ -139,7 +173,7 @@ public class LipstickStageController : MonoBehaviour
 
         if (lipsImage != null)
         {
-            Color c = lipstickColor;
+            Color c = _hasSelectedColor ? _selectedColor : new Color(0.9f, 0.25f, 0.45f, 1f);
             c.a = appliedAlpha;
             lipsImage.color = c;
             lipsImage.enabled = true;
@@ -182,4 +216,3 @@ public class LipstickStageController : MonoBehaviour
         target.position = to;
     }
 }
-     
