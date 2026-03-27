@@ -113,12 +113,12 @@ TextureImporter:
       name: lipstick_01 (2)_0
       rect:
         serializedVersion: 2
-        x: 944
-        y: 3256
-        width: 102
-        height: 75
+        x: 950
+        y: 3261
+        width: 97
+        height: 54
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
