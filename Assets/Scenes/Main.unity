@@ -954,7 +954,6 @@ RectTransform:
   - {fileID: 1818926640}
   - {fileID: 1945859774}
   - {fileID: 1265364745}
-  - {fileID: 2060034034}
   - {fileID: 2104215428}
   m_Father: {fileID: 226281495}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -4379,6 +4378,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 2060034034}
   - {fileID: 1684614199}
   - {fileID: 743961561}
   - {fileID: 1298248791}
@@ -10722,11 +10722,11 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 184834360}
+  m_Father: {fileID: 718340599}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -24.895304, y: 882.65186}
+  m_AnchoredPosition: {x: -2.5861912, y: 984.5}
   m_SizeDelta: {x: 63.7933, y: 37.9308}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2060034035
