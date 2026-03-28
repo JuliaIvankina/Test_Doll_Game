@@ -276,8 +276,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_AnchoredPosition: {x: 0.000015259, y: 56.888}
+  m_SizeDelta: {x: 100, y: 66.1}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &63330377
 MonoBehaviour:
@@ -299,7 +299,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 21300000, guid: 7469a0b65904fa945b244b16f959d058, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -826,6 +826,7 @@ GameObject:
   - component: {fileID: 163495862}
   - component: {fileID: 163495864}
   - component: {fileID: 163495863}
+  - component: {fileID: 163495865}
   m_Layer: 0
   m_Name: Brush_Color3
   m_TagString: Untagged
@@ -873,7 +874,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: ededddc4f595b104facf28982481e68f, type: 3}
+  m_Sprite: {fileID: 21300000, guid: d5383e2cc2dd9b14a998af60d54030b4, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -891,6 +892,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 163495861}
   m_CullTransparentMesh: 1
+--- !u!114 &163495865
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 163495861}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 17d420bfbe057b34a9f2def2811ce585, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  button: {fileID: 1141817543}
+  selectedColor: {r: 1, g: 0.7607844, b: 0.69803923, a: 1}
 --- !u!1 &166101559
 GameObject:
   m_ObjectHideFlags: 0
@@ -1751,6 +1766,7 @@ GameObject:
   - component: {fileID: 246625146}
   - component: {fileID: 246625148}
   - component: {fileID: 246625147}
+  - component: {fileID: 246625149}
   m_Layer: 0
   m_Name: Brush_Color6
   m_TagString: Untagged
@@ -1798,7 +1814,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 89d144b95ad770e4c98abf9b43289e25, type: 3}
+  m_Sprite: {fileID: 21300000, guid: e6916fd505ce7964897f060de4110c3e, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1816,6 +1832,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 246625145}
   m_CullTransparentMesh: 1
+--- !u!114 &246625149
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 246625145}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 17d420bfbe057b34a9f2def2811ce585, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  button: {fileID: 1212843680}
+  selectedColor: {r: 0.9215687, g: 0.5764706, b: 0.5411765, a: 1}
 --- !u!1 &287369066
 GameObject:
   m_ObjectHideFlags: 0
@@ -3040,6 +3070,7 @@ GameObject:
   - component: {fileID: 503414017}
   - component: {fileID: 503414019}
   - component: {fileID: 503414018}
+  - component: {fileID: 503414020}
   m_Layer: 0
   m_Name: Brush_Color2
   m_TagString: Untagged
@@ -3087,7 +3118,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 84de89641f5b2414d890d662d51e2c5a, type: 3}
+  m_Sprite: {fileID: 21300000, guid: c49ec8aeb98dcad4092c24822404bf19, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -3105,6 +3136,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 503414016}
   m_CullTransparentMesh: 1
+--- !u!114 &503414020
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 503414016}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 17d420bfbe057b34a9f2def2811ce585, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  button: {fileID: 1483522222}
+  selectedColor: {r: 0.95294124, g: 0.5294118, b: 0.6392157, a: 1}
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -4462,8 +4507,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -18, y: 594}
-  m_SizeDelta: {x: 100, y: 100}
+  m_AnchoredPosition: {x: -18, y: 606.8728}
+  m_SizeDelta: {x: 100, y: 179.8767}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &695241737
 MonoBehaviour:
@@ -4570,6 +4615,7 @@ RectTransform:
   - {fileID: 1684614199}
   - {fileID: 743961561}
   - {fileID: 1298248791}
+  - {fileID: 901719761}
   m_Father: {fileID: 287369067}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -5013,6 +5059,7 @@ GameObject:
   - component: {fileID: 768036202}
   - component: {fileID: 768036204}
   - component: {fileID: 768036203}
+  - component: {fileID: 768036205}
   m_Layer: 0
   m_Name: Brush_Color8
   m_TagString: Untagged
@@ -5060,7 +5107,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: e6916fd505ce7964897f060de4110c3e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 89d144b95ad770e4c98abf9b43289e25, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -5078,6 +5125,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 768036201}
   m_CullTransparentMesh: 1
+--- !u!114 &768036205
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 768036201}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 17d420bfbe057b34a9f2def2811ce585, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  button: {fileID: 1762020961}
+  selectedColor: {r: 0.98823535, g: 0.53333336, b: 0.44705886, a: 1}
 --- !u!1 &774136055
 GameObject:
   m_ObjectHideFlags: 0
@@ -5668,6 +5729,81 @@ MonoBehaviour:
   button: {fileID: 1303045067}
   tipTintImage: {fileID: 0}
   selectedColor: {r: 0.19215688, g: 0.039215688, b: 0.11764707, a: 1}
+--- !u!1 &901719758
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 901719761}
+  - component: {fileID: 901719760}
+  - component: {fileID: 901719759}
+  m_Layer: 0
+  m_Name: BrushOverlay
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &901719759
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 901719758}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: 9f572b87429e7ce4d839e6f9c5a18d02, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &901719760
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 901719758}
+  m_CullTransparentMesh: 1
+--- !u!224 &901719761
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 901719758}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 718340599}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: -348}
+  m_SizeDelta: {x: 1999.9999, y: 3999.9998}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &922156008
 GameObject:
   m_ObjectHideFlags: 0
@@ -7768,6 +7904,7 @@ GameObject:
   - component: {fileID: 1295464320}
   - component: {fileID: 1295464322}
   - component: {fileID: 1295464321}
+  - component: {fileID: 1295464323}
   m_Layer: 0
   m_Name: Brush_Color5
   m_TagString: Untagged
@@ -7833,6 +7970,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1295464319}
   m_CullTransparentMesh: 1
+--- !u!114 &1295464323
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1295464319}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 17d420bfbe057b34a9f2def2811ce585, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  button: {fileID: 749953285}
+  selectedColor: {r: 1, g: 0.5882353, b: 0.5882353, a: 1}
 --- !u!1 &1298248790
 GameObject:
   m_ObjectHideFlags: 0
@@ -8754,17 +8905,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a5191df5924bacd4ab853a8bd88e7d46, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  dragObjectController: {fileID: 0}
-  faceZone: {fileID: 0}
-  targetOverlay: {fileID: 0}
-  colorButtons: []
-  toolPreviewBrush: {fileID: 0}
-  defaultDragPoint: {fileID: 0}
-  paletteTouchPoint: {fileID: 0}
-  brushStartPoint: {fileID: 0}
-  returnPoint: {fileID: 0}
+  dragObjectController: {fileID: 695241740}
+  faceZone: {fileID: 97263483}
+  targetOverlay: {fileID: 901719759}
+  colorButtons:
+  - {fileID: 1794719092}
+  - {fileID: 503414020}
+  - {fileID: 163495865}
+  - {fileID: 1510770617}
+  - {fileID: 1295464323}
+  - {fileID: 246625149}
+  - {fileID: 1563544087}
+  - {fileID: 768036205}
+  - {fileID: 1574163094}
+  toolPreviewBrush: {fileID: 806191577}
+  defaultDragPoint: {fileID: 1434953251}
+  paletteTouchPoint: {fileID: 147735251}
+  brushStartPoint: {fileID: 1845246803}
+  returnPoint: {fileID: 1434953251}
   brushSprite: {fileID: 21300000, guid: 1a2dfc25bf557784e8c185fb98fec2a6, type: 3}
-  brushTipTint: {fileID: 0}
+  brushTipTint: {fileID: 63330377}
   paletteTouchDelay: 0.3
   applyDelay: 0.2
   appliedAlpha: 0.85
@@ -9494,6 +9654,7 @@ GameObject:
   - component: {fileID: 1510770614}
   - component: {fileID: 1510770616}
   - component: {fileID: 1510770615}
+  - component: {fileID: 1510770617}
   m_Layer: 0
   m_Name: Brush_Color4
   m_TagString: Untagged
@@ -9541,7 +9702,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: c49ec8aeb98dcad4092c24822404bf19, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 84de89641f5b2414d890d662d51e2c5a, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -9559,6 +9720,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1510770613}
   m_CullTransparentMesh: 1
+--- !u!114 &1510770617
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1510770613}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 17d420bfbe057b34a9f2def2811ce585, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  button: {fileID: 2006754942}
+  selectedColor: {r: 0.87843144, g: 0.6313726, b: 0.4666667, a: 1}
 --- !u!1 &1534316485
 GameObject:
   m_ObjectHideFlags: 0
@@ -9824,6 +9999,7 @@ GameObject:
   - component: {fileID: 1563544084}
   - component: {fileID: 1563544086}
   - component: {fileID: 1563544085}
+  - component: {fileID: 1563544087}
   m_Layer: 0
   m_Name: Brush_Color7
   m_TagString: Untagged
@@ -9871,7 +10047,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: d5383e2cc2dd9b14a998af60d54030b4, type: 3}
+  m_Sprite: {fileID: 21300000, guid: ededddc4f595b104facf28982481e68f, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -9889,6 +10065,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1563544083}
   m_CullTransparentMesh: 1
+--- !u!114 &1563544087
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1563544083}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 17d420bfbe057b34a9f2def2811ce585, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  button: {fileID: 1563283845}
+  selectedColor: {r: 0.9490197, g: 0.6901961, b: 0.89019614, a: 1}
 --- !u!1 &1574163090
 GameObject:
   m_ObjectHideFlags: 0
@@ -9900,6 +10090,7 @@ GameObject:
   - component: {fileID: 1574163091}
   - component: {fileID: 1574163093}
   - component: {fileID: 1574163092}
+  - component: {fileID: 1574163094}
   m_Layer: 0
   m_Name: Brush_Color9
   m_TagString: Untagged
@@ -9965,6 +10156,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1574163090}
   m_CullTransparentMesh: 1
+--- !u!114 &1574163094
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1574163090}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 17d420bfbe057b34a9f2def2811ce585, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  button: {fileID: 1992444905}
+  selectedColor: {r: 0.9803922, g: 0.69803923, b: 0.5254902, a: 1}
 --- !u!1 &1589767874
 GameObject:
   m_ObjectHideFlags: 0
@@ -10740,6 +10945,7 @@ GameObject:
   - component: {fileID: 1794719089}
   - component: {fileID: 1794719091}
   - component: {fileID: 1794719090}
+  - component: {fileID: 1794719092}
   m_Layer: 0
   m_Name: Brush_Color1
   m_TagString: Untagged
@@ -10805,6 +11011,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1794719088}
   m_CullTransparentMesh: 1
+--- !u!114 &1794719092
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1794719088}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 17d420bfbe057b34a9f2def2811ce585, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  button: {fileID: 1868564957}
+  selectedColor: {r: 1, g: 0.69803923, b: 0.8117648, a: 1}
 --- !u!1 &1818926639
 GameObject:
   m_ObjectHideFlags: 0
