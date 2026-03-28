@@ -3,13 +3,12 @@ using UnityEngine.UI;
 
 public class LoofahStageController : MonoBehaviour
 {
-    [Header("Loofah")]
-    [SerializeField] private Button loofahButton;
-
     [Header("Overlays To Clear")]
     [SerializeField] private Image eyeshadowOverlay;
     [SerializeField] private Image lipsOverlay;
     [SerializeField] private Image blushOverlay;
+
+    [Header("Acne Restore")]
     [SerializeField] private Image acneOverlay;
 
     [Header("Optional Preview Reset")]
@@ -21,29 +20,27 @@ public class LoofahStageController : MonoBehaviour
     [Header("Reset")]
     [SerializeField] private Color defaultPreviewColor = Color.white;
 
-    private void Awake()
-    {
-        if (loofahButton != null)
-            loofahButton.onClick.AddListener(OnLoofahClicked);
-    }
+    private bool _isClearing;
 
-    private void OnDestroy()
+    public void OnLoofahClicked()
     {
-        if (loofahButton != null)
-            loofahButton.onClick.RemoveListener(OnLoofahClicked);
-    }
+        if (_isClearing)
+            return;
 
-    private void OnLoofahClicked()
-    {
+        _isClearing = true;
+
         ClearOverlay(eyeshadowOverlay);
         ClearOverlay(lipsOverlay);
         ClearOverlay(blushOverlay);
-        ClearOverlay(acneOverlay);
+
+        RestoreAcne();
 
         ResetPreview(toolPreviewEyeshadow);
         ResetPreview(toolPreviewLipstickTip);
         ResetPreview(rightPageLipstickTip);
         ResetPreview(toolPreviewBrushTip);
+
+        _isClearing = false;
     }
 
     private void ClearOverlay(Image img)
@@ -56,6 +53,18 @@ public class LoofahStageController : MonoBehaviour
         Color c = img.color;
         c.a = 0f;
         img.color = c;
+    }
+
+    private void RestoreAcne()
+    {
+        if (acneOverlay == null)
+            return;
+
+        acneOverlay.enabled = true;
+
+        Color c = acneOverlay.color;
+        c.a = 1f;
+        acneOverlay.color = c;
     }
 
     private void ResetPreview(Image img)

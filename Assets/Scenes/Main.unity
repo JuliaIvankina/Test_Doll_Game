@@ -8821,7 +8821,7 @@ MonoBehaviour:
   creamItem: {fileID: 1117351251}
   dragObjectController: {fileID: 166101563}
   faceZone: {fileID: 97263483}
-  acneFaceView: {fileID: 718340602}
+  acneOverlay: {fileID: 1684614200}
   defaultDragPoint: {fileID: 1434953251}
   takeCreamPoint: {fileID: 200657960}
   faceStartPoint: {fileID: 1845246803}
@@ -8941,7 +8941,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 692c4ac2693f03b4887d579a1e0c5535, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  loofahButton: {fileID: 1739100071}
   eyeshadowOverlay: {fileID: 199169951}
   lipsOverlay: {fileID: 2060034036}
   blushOverlay: {fileID: 901719759}
@@ -10653,6 +10652,7 @@ GameObject:
   - component: {fileID: 1739100073}
   - component: {fileID: 1739100072}
   - component: {fileID: 1739100071}
+  - component: {fileID: 1739100075}
   m_Layer: 0
   m_Name: Button
   m_TagString: Untagged
@@ -10703,7 +10703,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1739100072}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1399273405}
+        m_TargetAssemblyTypeName: LoofahStageController, Assembly-CSharp
+        m_MethodName: OnLoofahClicked
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1739100072
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10749,7 +10761,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1739100070}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -10758,9 +10770,23 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0.000061035156, y: -0.000091552734}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1739100075
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1739100070}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf5411e2d01db8e49b85f12cf44b478f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  target: {fileID: 1744741427}
+  pressedScale: {x: 0.9, y: 0.9, z: 1}
 --- !u!1 &1744741426
 GameObject:
   m_ObjectHideFlags: 0
@@ -10772,7 +10798,6 @@ GameObject:
   - component: {fileID: 1744741427}
   - component: {fileID: 1744741429}
   - component: {fileID: 1744741428}
-  - component: {fileID: 1744741430}
   m_Layer: 0
   m_Name: Item_Loofah
   m_TagString: Untagged
@@ -10838,20 +10863,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1744741426}
   m_CullTransparentMesh: 1
---- !u!114 &1744741430
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1744741426}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cf5411e2d01db8e49b85f12cf44b478f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  target: {fileID: 1744741427}
-  pressedScale: {x: 0.9, y: 0.9, z: 1}
 --- !u!1 &1762020959
 GameObject:
   m_ObjectHideFlags: 0

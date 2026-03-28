@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class CreamStageController : MonoBehaviour
 {
@@ -7,7 +8,7 @@ public class CreamStageController : MonoBehaviour
     [SerializeField] private CreamItem creamItem;
     [SerializeField] private DragObjectController dragObjectController;
     [SerializeField] private FaceZone faceZone;
-    [SerializeField] private AcneFaceView acneFaceView;
+    [SerializeField] private Image acneOverlay;
 
     [Header("Points")]
     [SerializeField] private RectTransform defaultDragPoint;
@@ -37,8 +38,7 @@ public class CreamStageController : MonoBehaviour
 
     private void Start()
     {
-        if (acneFaceView != null)
-            acneFaceView.ShowAcne();
+        ShowAcne();
 
         if (dragObjectController != null)
         {
@@ -64,14 +64,14 @@ public class CreamStageController : MonoBehaviour
         if (_currentState != StageState.Idle)
             return;
 
-        if (dragObjectController != null)
-        {
-            dragObjectController.SetVisible(true);
-            dragObjectController.SetSprite(creamSprite);
+        if (dragObjectController == null)
+            return;
 
-            if (defaultDragPoint != null)
-                dragObjectController.DragRectTransform.position = defaultDragPoint.position;
-        }
+        dragObjectController.SetVisible(true);
+        dragObjectController.SetSprite(creamSprite);
+
+        if (defaultDragPoint != null)
+            dragObjectController.DragRectTransform.position = defaultDragPoint.position;
 
         StartCoroutine(CreamFlowRoutine());
     }
@@ -79,9 +79,6 @@ public class CreamStageController : MonoBehaviour
     private IEnumerator CreamFlowRoutine()
     {
         _currentState = StageState.TakingItem;
-
-        if (dragObjectController == null)
-            yield break;
 
         dragObjectController.EnableDrag(false);
 
@@ -117,7 +114,9 @@ public class CreamStageController : MonoBehaviour
         if (faceRect == null)
             return false;
 
-        Vector2 screenPoint = RectTransformUtility.WorldToScreenPoint(null, dragObjectController.DragRectTransform.position);
+        Vector2 screenPoint =
+            RectTransformUtility.WorldToScreenPoint(null, dragObjectController.DragRectTransform.position);
+
         return RectTransformUtility.RectangleContainsScreenPoint(faceRect, screenPoint, null);
     }
 
@@ -130,8 +129,7 @@ public class CreamStageController : MonoBehaviour
 
         yield return new WaitForSeconds(applyDelay);
 
-        if (acneFaceView != null)
-            acneFaceView.HideAcne();
+        HideAcne();
 
         _currentState = StageState.ReturningItem;
 
@@ -161,5 +159,29 @@ public class CreamStageController : MonoBehaviour
 
         _currentState = StageState.Dragging;
         dragObjectController.EnableDrag(true);
+    }
+
+    private void ShowAcne()
+    {
+        if (acneOverlay == null)
+            return;
+
+        acneOverlay.enabled = true;
+
+        Color c = acneOverlay.color;
+        c.a = 1f;
+        acneOverlay.color = c;
+    }
+
+    private void HideAcne()
+    {
+        if (acneOverlay == null)
+            return;
+
+        acneOverlay.enabled = false;
+
+        Color c = acneOverlay.color;
+        c.a = 0f;
+        acneOverlay.color = c;
     }
 }
