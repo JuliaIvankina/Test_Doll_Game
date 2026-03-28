@@ -5,24 +5,21 @@ using UnityEngine.UI;
 public class LipstickColorButton : MonoBehaviour
 {
     [SerializeField] private Button button;
+    [SerializeField] private Image tipTintImage;
     [SerializeField] private Color selectedColor = Color.white;
-    [SerializeField] private Image baseLipstick;
 
-    private Sprite currentSprite;
-
-    public event Action<Color> Clicked;
+    public event Action<Color, Image> Clicked;
 
     private void Reset()
     {
         if (button == null)
-            button = GetComponent<Button>();
+            button = GetComponentInChildren<Button>();
     }
 
     private void Awake()
     {
-        currentSprite = GetComponent<Image>().sprite;
         if (button == null)
-            button = GetComponent<Button>();
+            button = GetComponentInChildren<Button>();
 
         if (button != null)
             button.onClick.AddListener(OnClicked);
@@ -36,8 +33,6 @@ public class LipstickColorButton : MonoBehaviour
 
     private void OnClicked()
     {
-        Debug.Log($"[LipstickColorButton] Clicked color: {selectedColor}", this);
-        Clicked?.Invoke(selectedColor);
-        baseLipstick.sprite = currentSprite;
+        Clicked?.Invoke(selectedColor, tipTintImage);
     }
 }

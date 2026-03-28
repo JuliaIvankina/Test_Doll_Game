@@ -4,28 +4,36 @@ using UnityEngine.UI;
 
 public class LipstickStageController : MonoBehaviour
 {
-    [Header("References")] [SerializeField]
-    private Button toolPreviewLipstick;
-
+    [Header("References")]
+    [SerializeField] private Button toolPreviewLipstick;
     [SerializeField] private DragObjectController dragObjectController;
     [SerializeField] private FaceZone faceZone;
     [SerializeField] private Image lipsImage;
     [SerializeField] private LipstickColorButton[] colorButtons;
 
-    [Header("Points")] [SerializeField] private RectTransform defaultDragPoint;
+    [Header("Preview")]
+    [SerializeField] private Image toolPreviewLipstickTip;
+    [SerializeField] private Image rightPageLipstickTip;
+
+    [Header("Points")]
+    [SerializeField] private RectTransform defaultDragPoint;
     [SerializeField] private RectTransform takeLipstickPoint;
     [SerializeField] private RectTransform lipsStartPoint;
     [SerializeField] private RectTransform lipstickReturnPoint;
 
-    [Header("Visual")] [SerializeField] private Sprite lipstickSprite;
-    [SerializeField] private Image toolPreviewLipstickImage;
+    [Header("Visual")]
+    [SerializeField] private Sprite lipstickSprite;
     [SerializeField] private float appliedAlpha = 0.9f;
 
-    [Header("Timing")] [SerializeField] private float applyDelay = 0.2f;
+    [Header("Timing")]
+    [SerializeField] private float applyDelay = 0.2f;
 
     private StageState _currentState = StageState.Idle;
     private Color _selectedColor = new Color(0.9f, 0.25f, 0.45f, 1f);
     private bool _hasSelectedColor;
+
+    private Coroutine _flowRoutine;
+    private Image _currentSelectedTipImage;
 
     private void Awake()
     {
@@ -81,15 +89,52 @@ public class LipstickStageController : MonoBehaviour
             dragObjectController.UnsubscribeFromDragEnd(OnDragEnded);
     }
 
-    private void OnColorSelected(Color color)
+    private void OnColorSelected(Color color, Image clickedTipImage)
     {
+        if (_currentState == StageState.Applying || _currentState == StageState.ReturningItem)
+            return;
+
         _selectedColor = color;
         _hasSelectedColor = true;
 
-    
         Color previewColor = color;
         previewColor.a = 1f;
-        toolPreviewLipstickImage.color = previewColor;
+
+        if (toolPreviewLipstickTip != null)
+            toolPreviewLipstickTip.color = previewColor;
+
+        if (rightPageLipstickTip != null)
+            rightPageLipstickTip.color = previewColor;
+
+        if (_currentSelectedTipImage != null && _currentSelectedTipImage != clickedTipImage)
+            _currentSelectedTipImage.color = Color.white;
+
+        if (clickedTipImage != null)
+        {
+            clickedTipImage.color = previewColor;
+            _currentSelectedTipImage = clickedTipImage;
+        }
+
+        if (dragObjectController == null)
+            return;
+
+        if (_currentState == StageState.Dragging)
+            return;
+
+        if (_flowRoutine != null)
+        {
+            StopCoroutine(_flowRoutine);
+            _flowRoutine = null;
+        }
+
+        dragObjectController.EnableDrag(false);
+        dragObjectController.SetVisible(true);
+        dragObjectController.SetSprite(lipstickSprite);
+
+        if (defaultDragPoint != null)
+            dragObjectController.DragRectTransform.position = defaultDragPoint.position;
+
+        _flowRoutine = StartCoroutine(LipstickFlowRoutine());
     }
 
     private void OnLipstickClicked()
@@ -106,7 +151,10 @@ public class LipstickStageController : MonoBehaviour
         if (defaultDragPoint != null)
             dragObjectController.DragRectTransform.position = defaultDragPoint.position;
 
-        StartCoroutine(LipstickFlowRoutine());
+        if (_flowRoutine != null)
+            StopCoroutine(_flowRoutine);
+
+        _flowRoutine = StartCoroutine(LipstickFlowRoutine());
     }
 
     private IEnumerator LipstickFlowRoutine()
@@ -125,6 +173,8 @@ public class LipstickStageController : MonoBehaviour
 
         _currentState = StageState.Dragging;
         dragObjectController.EnableDrag(true);
+
+        _flowRoutine = null;
     }
 
     private void OnDragEnded()
@@ -149,6 +199,7 @@ public class LipstickStageController : MonoBehaviour
 
         Vector2 screenPoint =
             RectTransformUtility.WorldToScreenPoint(null, dragObjectController.DragRectTransform.position);
+
         return RectTransformUtility.RectangleContainsScreenPoint(faceRect, screenPoint, null);
     }
 
