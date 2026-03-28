@@ -1561,7 +1561,7 @@ GameObject:
   m_Component:
   - component: {fileID: 240484608}
   m_Layer: 0
-  m_Name: BlushContent
+  m_Name: BrushContent
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4994,7 +4994,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: a4b50eb509b60ac41a6ddc01259d170b, type: 3}
+  m_Sprite: {fileID: 21300000, guid: f123252dd729b524da8885ade2547391, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
