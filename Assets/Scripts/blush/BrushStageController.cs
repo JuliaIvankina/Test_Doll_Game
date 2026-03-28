@@ -11,7 +11,7 @@ public class BrushStageController : MonoBehaviour
     [SerializeField] private BrushColorButton[] colorButtons;
 
     [Header("Preview")]
-    [SerializeField] private Image toolPreviewBrush;
+    [SerializeField] private Image toolPreviewBrushTip;
 
     [Header("Points")]
     [SerializeField] private RectTransform defaultDragPoint;
@@ -33,6 +33,7 @@ public class BrushStageController : MonoBehaviour
     private StageState _currentState = StageState.Idle;
     private Color _selectedColor = Color.white;
     private bool _hasColor;
+    private Coroutine _flowRoutine;
 
     private void Awake()
     {
@@ -67,7 +68,13 @@ public class BrushStageController : MonoBehaviour
             targetOverlay.enabled = false;
 
         if (brushTipTint != null)
+        {
             brushTipTint.enabled = false;
+            brushTipTint.color = Color.white;
+        }
+
+        if (toolPreviewBrushTip != null)
+            toolPreviewBrushTip.color = Color.white;
     }
 
     private void OnDestroy()
@@ -93,20 +100,18 @@ public class BrushStageController : MonoBehaviour
         _selectedColor = color;
         _hasColor = true;
 
-        if (toolPreviewBrush != null)
-        {
-            Color previewColor = _selectedColor;
-            previewColor.a = 1f;
-            toolPreviewBrush.color = previewColor;
-        }
+        Color previewColor = _selectedColor;
+        previewColor.a = 1f;
 
+        // Красим только кончик превью-кисти
+        if (toolPreviewBrushTip != null)
+            toolPreviewBrushTip.color = previewColor;
+
+        // Красим только кончик drag-кисти
         if (brushTipTint != null)
         {
             brushTipTint.enabled = true;
-
-            Color tint = _selectedColor;
-            tint.a = 1f;
-            brushTipTint.color = tint;
+            brushTipTint.color = previewColor;
         }
 
         if (_currentState == StageState.Dragging)
@@ -115,13 +120,21 @@ public class BrushStageController : MonoBehaviour
         if (dragObjectController == null)
             return;
 
+        if (_flowRoutine != null)
+        {
+            StopCoroutine(_flowRoutine);
+            _flowRoutine = null;
+        }
+
         dragObjectController.SetVisible(true);
-        dragObjectController.SetSprite(brushSprite);
+
+        if (brushSprite != null)
+            dragObjectController.SetSprite(brushSprite);
 
         if (defaultDragPoint != null)
             dragObjectController.DragRectTransform.position = defaultDragPoint.position;
 
-        StartCoroutine(BrushFlowRoutine());
+        _flowRoutine = StartCoroutine(BrushFlowRoutine());
     }
 
     private IEnumerator BrushFlowRoutine()
@@ -145,6 +158,8 @@ public class BrushStageController : MonoBehaviour
 
         _currentState = StageState.Dragging;
         dragObjectController.EnableDrag(true);
+
+        _flowRoutine = null;
     }
 
     private void OnDragEnded()
@@ -208,7 +223,10 @@ public class BrushStageController : MonoBehaviour
         dragObjectController.SetVisible(false);
 
         if (brushTipTint != null)
+        {
             brushTipTint.enabled = false;
+            brushTipTint.color = Color.white;
+        }
 
         _currentState = StageState.Idle;
     }
